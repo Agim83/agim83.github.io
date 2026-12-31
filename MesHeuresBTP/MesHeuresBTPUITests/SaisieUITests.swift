@@ -6,7 +6,7 @@ final class SaisieUITests: XCTestCase {
 
     @MainActor
     override func setUp() async throws {
-        continueAfterFailure = true // DIAG
+        continueAfterFailure = false
         app = XCUIApplication()
         app.launchArguments = ["-uiTesting"]
         // iPhone réglé sur un fuseau lointain : les horaires affichés ne doivent pas bouger.
@@ -27,7 +27,6 @@ final class SaisieUITests: XCTestCase {
 
         // Lundi : 08:00 - 17:00, pause 30 min, panier, zone 2.
         days.element(boundBy: 0).tap()
-        sleep(2); capture("diag-editeur") // DIAG
         XCTAssertTrue(waitForLabel(of: app.staticTexts["duree-nette"], toEndWith: "8h00"))
         app.buttons["Pause de 30 minutes"].tap()
         XCTAssertTrue(waitForLabel(of: app.staticTexts["duree-nette"], toEndWith: "8h30"))
@@ -76,14 +75,17 @@ final class SaisieUITests: XCTestCase {
     @MainActor
     func testParametres() throws {
         app.tabBars.buttons["Paramètres"].tap()
-        sleep(2); capture("diag-parametres") // DIAG
         let field = app.textFields["Montant du panier"]
         XCTAssertTrue(field.waitForExistence(timeout: 10))
         XCTAssertEqual(field.value as? String, "11,50")
         capture("07-parametres")
 
+        // Toucher le champ sans rien taper conserve le montant ; taper le remplace.
         field.tap()
-        field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 5) + "12,3")
+        app.buttons["OK"].firstMatch.tap()
+        XCTAssertEqual(field.value as? String, "11,50")
+        field.tap()
+        field.typeText("12,3")
         app.buttons["OK"].firstMatch.tap()
         XCTAssertEqual(field.value as? String, "12,30")
 
@@ -112,6 +114,5 @@ final class SaisieUITests: XCTestCase {
         attachment.name = name
         attachment.lifetime = .keepAlways
         add(attachment)
-        for line in app.debugDescription.split(separator: "\n") { print("ARBRE \(name) \(line)") } // DIAG
     }
 }

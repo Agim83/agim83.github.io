@@ -37,13 +37,12 @@ enum Format {
         )
     }
 
-    /// Lit un nombre saisi au clavier, avec une virgule ou un point. Texte vide → 0,
-    /// texte illisible ou négatif → `nil`.
+    /// Lit un nombre positif saisi au clavier, avec une virgule ou un point.
+    /// Texte vide, illisible ou négatif → `nil`.
     static func parseDecimal(_ text: String) -> Double? {
         let cleaned = text
             .filter { !$0.isWhitespace }
             .replacingOccurrences(of: ",", with: ".")
-        guard !cleaned.isEmpty else { return 0 }
         guard let value = Double(cleaned), value.isFinite, value >= 0 else { return nil }
         return value
     }

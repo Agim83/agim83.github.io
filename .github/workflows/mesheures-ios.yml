@@ -26,7 +26,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [MesHeuresBTPTests, MesHeuresBTPUITests/SaisieUITests/testParcoursComplet, MesHeuresBTPUITests/SaisieUITests/testParametres] # DIAG
+        suite: [MesHeuresBTPTests, MesHeuresBTPUITests]
     steps:
       - uses: actions/checkout@v4
 
@@ -39,7 +39,7 @@ jobs:
           runtimes = sorted((r for r in devices if ".iOS-" in r), key=lambda r: [int(n) for n in r.split(".iOS-")[1].split("-")])
           phones = [d for r in runtimes for d in devices[r] if d["name"].startswith("iPhone")]
           print(phones[-1]["udid"])')
-          xcrun simctl list devices available | grep iPhone; echo "Choisi : $udid"
+          xcrun simctl list devices available | grep "$udid"
           echo "UDID=$udid" >> "$GITHUB_ENV"
 
       - name: Compiler et tester
@@ -48,7 +48,7 @@ jobs:
           xcodebuild test -project MesHeuresBTP.xcodeproj -scheme MesHeuresBTP \
             -destination "id=$UDID" -only-testing:${{ matrix.suite }} \
             -resultBundlePath Resultats.xcresult CODE_SIGNING_ALLOWED=NO \
-            | tee xcodebuild.log | grep -E "error:|warning:|✔|✘|Test Case|ARBRE|\*\* " || {
+            | tee xcodebuild.log | grep -E "error:|warning:|✔|✘|Test Case|\*\* " || {
               grep -E "error:|✘" xcodebuild.log | sort -u | head -9 | sed 's/^/::error::/'
               exit 1
             }

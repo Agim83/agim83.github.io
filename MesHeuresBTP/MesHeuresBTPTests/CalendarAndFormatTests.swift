@@ -57,13 +57,13 @@ struct CalendarAndFormatTests {
     }
 
     @Test(arguments: [
-        ("11,50", 11.5), ("11.50", 11.5), ("12", 12), (" 1 200,5 ", 1200.5), ("", 0), ("12,", 12),
+        ("11,50", 11.5), ("11.50", 11.5), ("12", 12), (" 1 200,5 ", 1200.5), ("0", 0), ("12,", 12),
     ] as [(String, Double)])
     func saisieDecimale(text: String, expected: Double) {
         #expect(Format.parseDecimal(text) == expected)
     }
 
-    @Test(arguments: ["1,2,3", "abc", "-5", "inf", "nan"])
+    @Test(arguments: ["", " ", "1,2,3", "abc", "-5", "inf", "nan"])
     func saisieIllisible(text: String) {
         #expect(Format.parseDecimal(text) == nil)
     }
