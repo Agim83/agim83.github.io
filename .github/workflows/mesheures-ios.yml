@@ -26,7 +26,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [MesHeuresBTPTests, MesHeuresBTPUITests]
+        suite: [MesHeuresBTPTests, MesHeuresBTPUITests/SaisieUITests/testParcoursComplet, MesHeuresBTPUITests/SaisieUITests/testParametres] # DIAG
     steps:
       - uses: actions/checkout@v4
 
@@ -48,7 +48,7 @@ jobs:
           xcodebuild test -project MesHeuresBTP.xcodeproj -scheme MesHeuresBTP \
             -destination "id=$UDID" -only-testing:${{ matrix.suite }} \
             -resultBundlePath Resultats.xcresult CODE_SIGNING_ALLOWED=NO \
-            | tee xcodebuild.log | grep -E "error:|warning:|✔|✘|Test Case|\*\* " || {
+            | tee xcodebuild.log | grep -E "error:|warning:|✔|✘|Test Case|ARBRE|\*\* " || {
               grep -E "error:|✘" xcodebuild.log | sort -u | head -9 | sed 's/^/::error::/'
               exit 1
             }

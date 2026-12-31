@@ -6,9 +6,11 @@ final class SaisieUITests: XCTestCase {
 
     @MainActor
     override func setUp() async throws {
-        continueAfterFailure = false
+        continueAfterFailure = true // DIAG
         app = XCUIApplication()
         app.launchArguments = ["-uiTesting"]
+        // iPhone réglé sur un fuseau lointain : les horaires affichés ne doivent pas bouger.
+        app.launchEnvironment["TZ"] = "America/New_York"
         app.launch()
     }
 
@@ -25,6 +27,7 @@ final class SaisieUITests: XCTestCase {
 
         // Lundi : 08:00 - 17:00, pause 30 min, panier, zone 2.
         days.element(boundBy: 0).tap()
+        sleep(2); capture("diag-editeur") // DIAG
         XCTAssertTrue(app.staticTexts["8h00"].waitForExistence(timeout: 5))
         app.buttons["Pause de 30 minutes"].tap()
         XCTAssertTrue(app.staticTexts["8h30"].waitForExistence(timeout: 5))
@@ -73,6 +76,7 @@ final class SaisieUITests: XCTestCase {
     @MainActor
     func testParametres() throws {
         app.tabBars.buttons["Paramètres"].tap()
+        sleep(2); capture("diag-parametres") // DIAG
         let field = app.textFields["Montant du panier"]
         XCTAssertTrue(field.waitForExistence(timeout: 10))
         XCTAssertEqual(field.value as? String, "11,50")
@@ -109,5 +113,6 @@ final class SaisieUITests: XCTestCase {
         attachment.name = name
         attachment.lifetime = .keepAlways
         add(attachment)
+        for line in app.debugDescription.split(separator: "\n") { print("ARBRE \(name) \(line)") } // DIAG
     }
 }

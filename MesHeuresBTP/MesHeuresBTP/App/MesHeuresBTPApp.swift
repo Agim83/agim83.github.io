@@ -19,7 +19,11 @@ struct MesHeuresBTPApp: App {
 
         _settings = State(initialValue: AppSettings())
         container = Result {
-            try ModelContainer(
+            // Ce dossier n'existe pas au tout premier lancement : sans lui, CoreData remplit la
+            // console d'erreurs (sans conséquence) avant de le créer lui-même.
+            try FileManager.default.createDirectory(
+                at: .applicationSupportDirectory, withIntermediateDirectories: true)
+            return try ModelContainer(
                 for: WorkEntry.self,
                 configurations: ModelConfiguration(isStoredInMemoryOnly: isUITesting)
             )

@@ -56,6 +56,8 @@ struct SettingsView: View {
                             .monospacedDigit()
                     }
                 }
+                // Reste sur « Personnalisé » même si l'on passe par 35 ou 39 h en ajustant.
+                .onAppear { usesCustomBase = true }
             }
         } header: {
             Text("Base hebdomadaire")
