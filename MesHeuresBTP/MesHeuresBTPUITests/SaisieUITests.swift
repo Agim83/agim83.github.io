@@ -28,9 +28,9 @@ final class SaisieUITests: XCTestCase {
         // Lundi : 08:00 - 17:00, pause 30 min, panier, zone 2.
         days.element(boundBy: 0).tap()
         sleep(2); capture("diag-editeur") // DIAG
-        XCTAssertTrue(app.staticTexts["8h00"].waitForExistence(timeout: 5))
+        XCTAssertTrue(waitForLabel(of: app.staticTexts["duree-nette"], toEndWith: "8h00"))
         app.buttons["Pause de 30 minutes"].tap()
-        XCTAssertTrue(app.staticTexts["8h30"].waitForExistence(timeout: 5))
+        XCTAssertTrue(waitForLabel(of: app.staticTexts["duree-nette"], toEndWith: "8h30"))
         let meal = app.switches["panier"]
         meal.coordinate(withNormalizedOffset: CGVector(dx: 0.93, dy: 0.5)).tap()
         XCTAssertEqual(meal.value as? String, "1")
@@ -47,8 +47,8 @@ final class SaisieUITests: XCTestCase {
             app.buttons["Enregistrer"].tap()
             XCTAssertTrue(waitForLabel(of: days.element(boundBy: index), toEndWith: "8h30, panier repas, zone 2"))
         }
-        XCTAssertTrue(app.staticTexts["42h30"].exists)
-        XCTAssertTrue(app.staticTexts["7h30"].exists || app.staticTexts["Heures sup., 7h30"].exists)
+        XCTAssertEqual(app.staticTexts["total-semaine"].label, "42h30")
+        XCTAssertTrue(app.staticTexts["Heures sup., 7h30"].exists)
         capture("03-semaine-remplie")
 
         // Vendredi : effacé.
@@ -62,14 +62,14 @@ final class SaisieUITests: XCTestCase {
         capture("04-effacer")
         confirm.tap()
         XCTAssertTrue(waitForLabel(of: days.element(boundBy: 4), toEndWith: "repos"))
-        XCTAssertTrue(app.staticTexts["34h00"].waitForExistence(timeout: 5))
+        XCTAssertTrue(waitForLabel(of: app.staticTexts["total-semaine"], toEndWith: "34h00"))
 
         // Mois.
         app.tabBars.buttons["Mois"].tap()
         XCTAssertTrue(app.buttons["Exporter le mois"].waitForExistence(timeout: 5))
         capture("05-mois")
         app.buttons["Exporter le mois"].tap()
-        sleep(3)
+        XCTAssertTrue(app.otherElements["ActivityListView"].waitForExistence(timeout: 10))
         capture("06-partage")
     }
 
@@ -95,8 +95,7 @@ final class SaisieUITests: XCTestCase {
         XCTAssertFalse(app.textFields["Taux horaire"].waitForExistence(timeout: 2))
 
         app.tabBars.buttons["Semaine"].tap()
-        XCTAssertTrue(app.staticTexts["Jours en zone, 0"].waitForExistence(timeout: 5)
-            || app.staticTexts["Jours en zone"].exists)
+        XCTAssertTrue(app.staticTexts["Jours en zone, 0"].waitForExistence(timeout: 5))
         capture("09-semaine-sans-montants")
     }
 

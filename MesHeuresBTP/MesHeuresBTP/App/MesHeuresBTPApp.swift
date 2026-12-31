@@ -17,6 +17,9 @@ struct MesHeuresBTPApp: App {
         let isUITesting = false
         #endif
 
+        // Segments proportionnels à leur texte : « Aucune » reste entier sur un petit iPhone.
+        UISegmentedControl.appearance().apportionsSegmentWidthsByContent = true
+
         _settings = State(initialValue: AppSettings())
         container = Result {
             // Ce dossier n'existe pas au tout premier lancement : sans lui, CoreData remplit la

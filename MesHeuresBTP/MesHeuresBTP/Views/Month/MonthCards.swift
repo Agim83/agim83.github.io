@@ -83,7 +83,7 @@ private struct AllowanceRow<Badge: View>: View {
 
     var body: some View {
         HStack(spacing: 10) {
-            badge
+            badge.accessibilityHidden(true)
             Text(title)
             Spacer()
             Text("\(count) ×")

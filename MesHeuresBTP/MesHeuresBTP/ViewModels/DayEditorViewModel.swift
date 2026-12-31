@@ -36,7 +36,8 @@ final class DayEditorViewModel {
         errorMessage = failure
     }
 
-    var title: String { Format.longDay(draft.date) }
+    var title: String { Format.weekday(draft.date) }
+    var subtitle: String { Format.month(draft.date) }
     var hasChanges: Bool { draft != original }
 
     /// « Ven 9 : 8h00, panier, Z2 »

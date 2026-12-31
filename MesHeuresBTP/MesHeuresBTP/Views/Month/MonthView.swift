@@ -72,6 +72,8 @@ private struct MonthContentView: View {
     }
 }
 
+#if DEBUG
 #Preview {
     MonthView().previewEnvironment()
 }
+#endif

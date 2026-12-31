@@ -48,7 +48,10 @@ struct CalendarAndFormatTests {
 
     @Test func montantsEtDates() {
         #expect(plain(Format.euros(1234.5)) == "1 234,50 €")
+        #expect(plain(Format.euros(753.125)) == "753,13 €")
+        #expect(Format.decimal(753.125) == "753,13")
         #expect(Format.month(date(2026, 8, 1)) == "Août 2026")
+        #expect(Format.weekday(date(2026, 9, 30)) == "Mercredi 30")
         #expect(Format.longDay(date(2026, 10, 12)) == "Lundi 12 octobre")
         #expect(Format.numericDate(date(2026, 10, 2)) == "02/10/2026")
     }

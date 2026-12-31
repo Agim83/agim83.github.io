@@ -22,8 +22,8 @@ struct DecimalField<Field: Hashable>: View {
                     .monospacedDigit()
                     .foregroundStyle(.primary)
                     .focused(focus, equals: field)
-                    .accessibilityLabel(title)
                 Text(unit)
+                    .accessibilityHidden(true)
             }
         }
         .onAppear { text = Format.decimal(value) }

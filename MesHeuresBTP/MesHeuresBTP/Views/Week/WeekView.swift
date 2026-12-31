@@ -86,6 +86,8 @@ private struct WeekContentView: View {
     }
 }
 
+#if DEBUG
 #Preview {
     WeekView().previewEnvironment()
 }
+#endif

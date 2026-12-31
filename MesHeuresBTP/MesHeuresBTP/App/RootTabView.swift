@@ -13,6 +13,8 @@ struct RootTabView: View {
     }
 }
 
+#if DEBUG
 #Preview {
     RootTabView().previewEnvironment()
 }
+#endif

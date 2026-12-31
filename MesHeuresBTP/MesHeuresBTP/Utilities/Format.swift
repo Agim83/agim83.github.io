@@ -20,13 +20,21 @@ enum Format {
     /// 11.5 → « 11,50 »
     static func decimal(_ value: Double) -> String {
         value.formatted(
-            .number.precision(.fractionLength(2)).grouping(.never).locale(AppCalendar.locale)
+            .number
+                .precision(.fractionLength(2))
+                .rounded(rule: .toNearestOrAwayFromZero)
+                .grouping(.never)
+                .locale(AppCalendar.locale)
         )
     }
 
-    /// 11.5 → « 11,50 € »
+    /// 11.5 → « 11,50 € ». Un demi-centime est arrondi au centime supérieur.
     static func euros(_ amount: Double) -> String {
-        amount.formatted(.currency(code: "EUR").locale(AppCalendar.locale))
+        amount.formatted(
+            .currency(code: "EUR")
+                .rounded(rule: .toNearestOrAwayFromZero)
+                .locale(AppCalendar.locale)
+        )
     }
 
     /// Lit un nombre saisi au clavier, avec une virgule ou un point. Texte vide → 0,
@@ -50,6 +58,11 @@ enum Format {
     /// « Lun 12 »
     static func shortDay(_ date: Date) -> String {
         string(from: date, pattern: "EEE d").replacingOccurrences(of: ".", with: "").capitalizedFirst
+    }
+
+    /// « Lundi 12 »
+    static func weekday(_ date: Date) -> String {
+        string(from: date, pattern: "EEEE d").capitalizedFirst
     }
 
     /// « Lundi 12 octobre »

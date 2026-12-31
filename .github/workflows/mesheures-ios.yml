@@ -39,7 +39,7 @@ jobs:
           runtimes = sorted((r for r in devices if ".iOS-" in r), key=lambda r: [int(n) for n in r.split(".iOS-")[1].split("-")])
           phones = [d for r in runtimes for d in devices[r] if d["name"].startswith("iPhone")]
           print(phones[-1]["udid"])')
-          xcrun simctl list devices | grep "$udid"
+          xcrun simctl list devices available | grep iPhone; echo "Choisi : $udid"
           echo "UDID=$udid" >> "$GITHUB_ENV"
 
       - name: Compiler et tester
@@ -52,6 +52,13 @@ jobs:
               grep -E "error:|✘" xcodebuild.log | sort -u | head -9 | sed 's/^/::error::/'
               exit 1
             }
+
+      - name: Compiler la version Release pour iPhone
+        if: matrix.suite == 'MesHeuresBTPTests'
+        run: |
+          set -o pipefail
+          xcodebuild build -project MesHeuresBTP.xcodeproj -scheme MesHeuresBTP -configuration Release \
+            -destination "generic/platform=iOS" CODE_SIGNING_ALLOWED=NO | grep -E "error:|warning:|\*\* "
 
       - name: Extraire les captures d'écran
         if: always() && matrix.suite == 'MesHeuresBTPUITests'
